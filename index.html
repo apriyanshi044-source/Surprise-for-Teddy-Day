@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Teddy Day 🧸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: linear-gradient(180deg, #ffccd5, #ffe5ec);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .phone {
+      width: 360px;
+      background: #fff;
+      border-radius: 25px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h1 { font-size: 22px; font-weight: 700; color: #e63946; margin-bottom: 10px; }
+    p { font-size: 15px; color: #444; margin: 10px 0; }
+
+    .teddy {
+      width: 200px;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 22px;
+      background: #e63946;
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hidden { display: none; }
+
+    .options button {
+      margin: 6px;
+      background: #ffb703;
+      color: #000;
+      font-size: 14px;
+    }
+
+    audio { display: none; }
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="phone">
+
+  <!-- PAGE 1 -->
+  <div id="page1">
+    <h1>Happy Teddy Day 🧸</h1>
+    <p>This teddy carries all my hugs for you 💕</p>
+    <img src="teddy.png" class="teddy" />
+    <br>
+    <button onclick="goNext()">Open Your Hug</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="hidden">
+    <p id="text"></p>
+    <img src="teddy.png" class="teddy" onclick="nextText()" />
+    <p id="subtext"></p>
+
+    <div id="options" class="options hidden">
+      <p><strong>What would you name this teddy?</strong></p>
+      <button onclick="chooseName('Honey')">Honey</button>
+      <button onclick="chooseName('Cuddles')">Cuddles</button>
+      <button onclick="chooseName('Snuggles')">Snuggles</button>
+    </div>
+
+    <div id="final" class="hidden">
+      <p id="chosen"></p>
+      <p><strong>Happy Teddy Day 💛</strong></p>
+      <p>Whenever you miss me, come here.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let step = 0;
+  const text = document.getElementById('text');
+  const subtext = document.getElementById('subtext');
+function goNext() {
+  document.getElementById('page1').classList.add('hidden');
+  document.getElementById('page2').classList.remove('hidden');
+
+  const music = document.getElementById('bgMusic');
+  music.play();
+
+  nextText();
+}
+
+  function nextText() {
+    step++;
+    if (step === 1) {
+      text.innerText = 'This one is for you 🧸';
+      subtext.innerText = 'Tap the teddy 💛';
+    } else if (step === 2) {
+      text.innerText = 'Soft. Warm. Yours. 💛';
+      subtext.innerText = 'Tap the teddy 💛';
+    } else if (step === 3) {
+      text.innerText = "You're not alone 🧸";
+      subtext.innerText = 'Tap the teddy 💛';
+    } else if (step === 4) {
+      text.innerText = 'Always here for you ⭐';
+      subtext.innerText = '';
+      document.getElementById('options').classList.remove('hidden');
+    }
+  }
+
+  function chooseName(name) {
+    document.getElementById('options').classList.add('hidden');
+    document.getElementById('final').classList.remove('hidden');
+    document.getElementById('chosen').innerText = name + ' 🧸';
+  }
+</script>
+
+</body>
+</html>
